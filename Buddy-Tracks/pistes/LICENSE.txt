@@ -1,0 +1,1 @@
+Pisten und Lifte: © OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright, Lizenz ODbL 1.0. Gebaut von pistes/build.py.

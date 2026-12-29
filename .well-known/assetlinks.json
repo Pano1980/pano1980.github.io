@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "de.pano1980.buddytracks.debug",
+    "sha256_cert_fingerprints": ["D8:EE:E4:F9:ED:E1:C5:E5:27:A0:B6:BF:A7:D4:A4:BB:31:27:84:11:CD:73:29:93:E0:EC:B5:51:EE:26:F8:4E"]
+  }
+}]

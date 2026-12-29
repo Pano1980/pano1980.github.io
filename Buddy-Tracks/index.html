@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org wss:; base-uri 'none'; form-action 'none'">
+<title>Buddy-Tracks</title>
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="page">
+  <h1>Buddy-Tracks</h1>
+  <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+  <p id="message"></p>
+
+  <form id="paste" hidden>
+    <label for="link">Einladungslink einfügen</label>
+    <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button>Weiter</button>
+  </form>
+
+  <section id="show-map" hidden>
+    <button id="open-map" type="button">Karte öffnen</button>
+    <p class="note">Hier siehst du alle auf der Karte, ohne etwas zu installieren und ohne selbst zu teilen. Solange die Karte offen ist, orten die Handys der anderen genauer und brauchen mehr Akku. Die Hintergrundkarte kommt von OpenFreeMap: Der Kartenserver sieht deine IP-Adresse und den Ausschnitt, aber keine Namen oder Positionen.</p>
+  </section>
+
+  <details id="android" hidden>
+    <summary>Mitmachen mit Android</summary>
+    <p id="app-missing" class="warning" hidden>Die App ist noch nicht installiert. Lade sie zuerst, dann tippe noch einmal auf „In App öffnen“.</p>
+    <ol>
+      <li><a id="apk" class="button">App laden</a><br>Nur beim ersten Mal. Android fragt, ob dein Browser Apps installieren darf.</li>
+      <li><a id="open-app" class="button">In App öffnen</a><br>Oder in der App „Code scannen“ wählen.</li>
+    </ol>
+  </details>
+
+  <details id="iphone" hidden>
+    <summary>Mitmachen mit dem iPhone</summary>
+    <p>Auf dem iPhone teilt die kostenlose App OwnTracks deine Position. Die anderen siehst du hier auf der Karte.</p>
+    <p class="warning">Nutzt du OwnTracks schon für etwas anderes? Dann nicht weitermachen, deine Einstellungen dort gingen verloren.</p>
+    <form id="join">
+      <label for="name">Dein Name, so sehen dich die anderen</label>
+      <input id="name" maxlength="40" autocomplete="given-name" required>
+      <button>Weiter</button>
+    </form>
+    <div id="setup" hidden>
+      <ol>
+        <li><a id="owntracks" class="button">OwnTracks laden</a><br>Danach einmal öffnen und den Standort erlauben.</li>
+        <li>Links freischalten, nur beim ersten Mal: in OwnTracks auf der Karte das ⓘ antippen, dann „Settings“, ganz unten „Remote Control“ und „Allow external configuration“ einschalten. Auf älteren iPhones fehlt dieser Punkt, dann weiter.</li>
+        <li><a id="setup-link" class="button">OwnTracks einrichten</a><br>OwnTracks zeigt, was sich ändert. In der Liste muss „New encryptionKey“ stehen. <strong>Fehlt das, nicht weitermachen.</strong></li>
+        <li><a id="move-link" class="button">Teilen starten</a><br>Damit es auch in der Tasche klappt: iPhone-Einstellungen → OwnTracks → Standort → „Immer“.</li>
+      </ol>
+      <p id="own-state" role="status"></p>
+      <p><a id="quiet-link" class="button plain">Teilen beenden</a></p>
+      <p class="note">OwnTracks hört nicht von selbst auf und braucht unterwegs viel Akku. Nach der Tour hierher zurückkommen und „Teilen beenden“ antippen.</p>
+    </div>
+  </details>
+
+  <p class="note">Buddy-Tracks ist noch in Entwicklung und kein Rettungsmittel. Positionen können veraltet oder falsch sein, ohne Netz werden sie nicht übertragen.</p>
+</main>
+
+<div id="tour" hidden>
+  <header>
+    <button id="close-map" type="button">Zurück</button>
+    <div><strong id="tour-name"></strong><span id="state" role="status"></span></div>
+    <button id="show-all" type="button">Alle zeigen</button>
+  </header>
+  <div id="map"><p id="map-message">Karte wird geladen …</p></div>
+  <p id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, OpenMapTiles, OpenFreeMap</p>
+  <div id="panel">
+    <div id="layers">
+      <label><input id="pistes" type="checkbox" checked> Pisten und Lifte</label>
+      <label><input id="last-hour" type="checkbox"> Nur letzte Stunde</label>
+    </div>
+    <p id="nobody">Noch keine Positionen. Sie erscheinen, sobald jemand mit der App teilt.</p>
+    <ul id="members"></ul>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
