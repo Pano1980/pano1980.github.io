@@ -74,8 +74,30 @@
       <label><input id="pistes" type="checkbox" checked> Pisten und Lifte</label>
       <label><input id="last-hour" type="checkbox"> Nur letzte Stunde</label>
     </div>
+    <div id="goal">
+      <button id="goal-show" type="button" disabled><strong id="goal-title"></strong><small id="goal-facts"></small></button>
+      <button id="goal-change" class="button plain" type="button" hidden>Ändern</button>
+    </div>
     <p id="nobody">Noch keine Positionen. Sie erscheinen, sobald jemand mit der App teilt.</p>
     <ul id="members"></ul>
+  </div>
+  <div id="goal-dialog" role="dialog" aria-modal="true" aria-labelledby="goal-heading" hidden>
+    <form id="goal-form">
+      <h2 id="goal-heading">Ziel für alle festlegen</h2>
+      <p id="goal-old" class="note"></p>
+      <label for="goal-name">Name (freiwillig)</label>
+      <input id="goal-name" maxlength="40" placeholder="z. B. Mittag Hütte" autocomplete="off">
+      <label for="goal-time">Uhrzeit (freiwillig)</label>
+      <input id="goal-time" type="time">
+      <div id="goal-by-row">
+        <label for="goal-by">Dein Name, damit alle sehen, von wem das Ziel ist</label>
+        <input id="goal-by" maxlength="40" autocomplete="given-name">
+      </div>
+      <p id="goal-error" class="warning" role="alert" hidden></p>
+      <button type="submit">Festlegen</button>
+      <button id="goal-remove" class="button plain" type="button">Ziel entfernen</button>
+      <button id="goal-cancel" class="button plain" type="button">Abbrechen</button>
+    </form>
   </div>
 </div>
 <script type="module" src="main.js"></script>
