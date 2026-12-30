@@ -8,36 +8,53 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com; connect-src 'self' https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com wss:; base-uri 'none'; form-action 'none'">
 <title>Buddy-Tracks</title>
 <link rel="stylesheet" href="map.css?v=49146b65919e">
-<link rel="stylesheet" href="style.css?v=598f80c13cb8">
+<link rel="stylesheet" href="style.css?v=d660a5424a29">
 </head>
 <body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-peak" viewBox="0 0 24 24"><path class="full" d="m2 20 7-13 4 7 2-3 7 9z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle class="full" cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle class="full" cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM4 21 20 3"/></symbol>
+</svg>
 <main id="page">
-  <h1>Buddy-Tracks</h1>
-  <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
-  <p id="message"></p>
+  <header>
+    <h1><svg class="icon" aria-hidden="true"><use href="#i-peak"/></svg>Buddy-Tracks</h1>
+    <p id="eyebrow" hidden>Einladung zur Tour</p>
+    <h2 id="title">Gemeinsam unterwegs</h2>
+    <p id="message"></p>
+    <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+  </header>
 
-  <form id="paste" hidden>
-    <label for="link">Einladungslink einfügen</label>
-    <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button>Weiter</button>
-  </form>
+  <div class="card" id="paste-card" hidden>
+    <form id="paste">
+      <label for="link">Einladungslink einfügen</label>
+      <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button>Weiter</button>
+    </form>
+  </div>
 
-  <section id="show-map" hidden>
-    <button id="open-map" type="button">Karte öffnen</button>
-    <p class="note">Hier siehst du alle auf der Karte, ohne etwas zu installieren und ohne selbst zu teilen. Solange die Karte offen ist, orten die Handys der anderen genauer und brauchen mehr Akku. Die Hintergrundkarte kommt von OpenFreeMap: Der Kartenserver sieht deine IP-Adresse und den Ausschnitt, aber keine Namen oder Positionen.</p>
+  <section class="card" id="show-map" hidden>
+    <button id="open-map" type="button"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Karte öffnen</button>
+    <p class="note">Alle live sehen, ohne etwas zu installieren und ohne selbst zu teilen.</p>
   </section>
 
-  <details id="android" hidden>
-    <summary>Mitmachen mit Android</summary>
+  <div class="card" id="take-part" hidden>
+  <details id="android">
+    <summary><span><strong>Mitmachen mit Android</strong><small>App laden und Tour beitreten</small></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
     <p id="app-missing" class="warning" hidden>Die App ist noch nicht installiert. Lade sie zuerst, dann tippe noch einmal auf „In App öffnen“.</p>
     <ol>
       <li><a id="apk" class="button">App laden</a><br>Nur beim ersten Mal. Android fragt, ob dein Browser Apps installieren darf.<br><strong>Bleibt der Download am Ende hängen?</strong> Dann ist diese Seite nur in einer kleinen Ansicht offen, etwa aus WhatsApp. Oben rechts ⋮ antippen, die Seite im Browser öffnen und dort noch einmal laden.</li>
       <li><a id="open-app" class="button">In App öffnen</a><br>Oder in der App „Code scannen“ wählen.</li>
     </ol>
   </details>
-
-  <details id="iphone" hidden>
-    <summary>Mitmachen mit dem iPhone</summary>
+  <details id="iphone">
+    <summary><span><strong>Mitmachen mit dem iPhone</strong><small>über die kostenlose App OwnTracks</small></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
     <p>Auf dem iPhone teilt die kostenlose App OwnTracks deine Position. Die anderen siehst du hier auf der Karte.</p>
     <p class="warning">Nutzt du OwnTracks schon für etwas anderes? Dann nicht weitermachen, deine Einstellungen dort gingen verloren.</p>
     <form id="join">
@@ -53,34 +70,61 @@
         <li><a id="move-link" class="button">Teilen starten</a><br>Damit es auch in der Tasche klappt: iPhone-Einstellungen → OwnTracks → Standort → „Immer“.</li>
       </ol>
       <p id="own-state" role="status"></p>
-      <p><a id="quiet-link" class="button plain">Teilen beenden</a></p>
+      <p><a id="quiet-link" class="button soft">Teilen beenden</a></p>
       <p class="note">OwnTracks hört nicht von selbst auf und braucht unterwegs viel Akku. Nach der Tour hierher zurückkommen und „Teilen beenden“ antippen.</p>
     </div>
   </details>
+  </div>
 
-  <p class="note">Buddy-Tracks ist noch in Entwicklung und kein Rettungsmittel. Positionen können veraltet oder falsch sein, ohne Netz werden sie nicht übertragen.</p>
+  <div class="card">
+  <details>
+    <summary><span><strong>Datenschutz und Hinweise</strong><small>Ende-zu-Ende-verschlüsselt, ohne Konto</small></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
+    <p>Namen, Positionen und Wege sind verschlüsselt. Lesen kann sie nur, wer den Einladungslink hat. Gib ihn deshalb nur an deine Gruppe weiter.</p>
+    <p>Solange die Karte offen ist, orten die Handys der anderen genauer und brauchen mehr Akku.</p>
+    <p>Die Hintergrundkarte kommt von OpenFreeMap, das Gelände von Amazon (AWS). Beide Server sehen deine IP-Adresse und den Ausschnitt, aber keine Namen oder Positionen.</p>
+  </details>
+  </div>
+
+  <p class="note">In Entwicklung und kein Rettungsmittel. Positionen können veraltet oder falsch sein, ohne Netz werden sie nicht übertragen.</p>
 </main>
 
 <div id="tour" hidden>
-  <header>
-    <button id="close-map" type="button">Zurück</button>
-    <div><strong id="tour-name"></strong><span id="state" role="status"></span></div>
-    <button id="show-all" type="button">Alle zeigen</button>
-  </header>
   <div id="map"><p id="map-message">Karte wird geladen …</p></div>
-  <p id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, OpenMapTiles, OpenFreeMap<span id="terrain-source" hidden>, Gelände: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen u. a.</a></span></p>
-  <div id="panel">
+  <div id="side">
+    <header>
+      <button id="close-map" class="symbol" type="button" aria-label="Zurück"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div><strong id="tour-name"></strong><span id="state" role="status"></span></div>
+    </header>
+    <div id="panel" data-level="1">
+      <p id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, OpenMapTiles, OpenFreeMap<span id="terrain-source" hidden>, Gelände: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen u. a.</a></span></p>
+      <button id="handle" type="button" aria-label="Mehr oder weniger anzeigen"></button>
+      <div id="content">
+        <div id="goal" class="person-row">
+          <button id="goal-show" type="button" disabled><i><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></i><span><strong id="goal-title"></strong><small id="goal-facts"></small></span></button>
+          <button id="goal-change" class="small" type="button" hidden>Ändern</button>
+        </div>
+        <ul id="members"></ul>
+        <p id="nobody" class="note">Noch keine Positionen. Sie erscheinen, sobald jemand mit der App teilt.</p>
+      </div>
+    </div>
     <div id="layers">
-      <label>Karte <select id="background"><option value="liberty">Standard</option><option value="basic">Basis</option><option value="outdoor">Outdoor</option><option value="winter">Winter</option></select></label>
-      <label><input id="pistes" type="checkbox" checked> Pisten und Lifte</label>
-      <label><input id="last-hour" type="checkbox"> Nur letzte Stunde</label>
+      <fieldset id="background">
+        <legend>Kartenstil</legend>
+        <div>
+        <label><input type="radio" name="background" value="liberty"><span>Standard</span></label>
+        <label><input type="radio" name="background" value="basic"><span>Basis</span></label>
+        <label><input type="radio" name="background" value="outdoor"><span>Outdoor</span></label>
+        <label><input type="radio" name="background" value="winter"><span>Winter</span></label>
+        </div>
+      </fieldset>
+      <label class="switch">Höhenlinien<input id="contours" type="checkbox"></label>
+      <label class="switch">Pisten und Lifte<input id="pistes" type="checkbox"></label>
+      <label class="switch">Nur letzte Stunde<input id="last-hour" type="checkbox"></label>
     </div>
-    <div id="goal">
-      <button id="goal-show" type="button" disabled><strong id="goal-title"></strong><small id="goal-facts"></small></button>
-      <button id="goal-change" class="button plain" type="button" hidden>Ändern</button>
-    </div>
-    <p id="nobody">Noch keine Positionen. Sie erscheinen, sobald jemand mit der App teilt.</p>
-    <ul id="members"></ul>
+  </div>
+  <div id="map-buttons">
+    <button id="show-layers" class="symbol" type="button" aria-label="Ebenen" aria-expanded="false" aria-controls="layers"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></button>
+    <button id="show-all" class="symbol" type="button" aria-label="Alle zeigen"><svg class="icon" aria-hidden="true"><use href="#i-all"/></svg></button>
   </div>
   <div id="goal-dialog" role="dialog" aria-modal="true" aria-labelledby="goal-heading" hidden>
     <form id="goal-form">
@@ -96,11 +140,11 @@
       </div>
       <p id="goal-error" class="warning" role="alert" hidden></p>
       <button type="submit">Festlegen</button>
-      <button id="goal-remove" class="button plain" type="button">Ziel entfernen</button>
-      <button id="goal-cancel" class="button plain" type="button">Abbrechen</button>
+      <button id="goal-remove" class="button soft" type="button">Ziel entfernen</button>
+      <button id="goal-cancel" class="button soft" type="button">Abbrechen</button>
     </form>
   </div>
 </div>
-<script type="module" src="main.js?v=3ed371d09cac"></script>
+<script type="module" src="main.js?v=3122d0a30112"></script>
 </body>
 </html>
