@@ -25,16 +25,11 @@
 <main id="page">
   <header>
     <h1><svg class="icon" aria-hidden="true"><use href="#i-peak"/></svg>Buddy-Tracks</h1>
-    <p id="eyebrow" hidden><a href="#">Meine Touren</a> › Einladung</p>
+    <p id="eyebrow" hidden><a href="#tours-card">Meine Touren</a> › Einladung</p>
     <h2 id="title">Gemeinsam unterwegs</h2>
     <p id="message"></p>
     <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
   </header>
-
-  <div class="card" id="tours-card" hidden>
-    <h3>Meine Touren</h3>
-    <ul id="tours"></ul>
-  </div>
 
   <div class="card" id="start-card" hidden>
     <h3>Neue Tour</h3>
@@ -135,6 +130,11 @@
   </details>
   </div>
 
+  <div class="card" id="tours-card" hidden>
+    <h3>Meine Touren</h3>
+    <ul id="tours"></ul>
+  </div>
+
   <p class="note">In Entwicklung und kein Rettungsmittel. Positionen können veraltet oder falsch sein, ohne Netz werden sie nicht übertragen.</p>
 </main>
 
@@ -195,6 +195,6 @@
     </form>
   </div>
 </div>
-<script type="module" src="main.js?v=4eae5749acc8"></script>
+<script type="module" src="main.js?v=c090b969b460"></script>
 </body>
 </html>
