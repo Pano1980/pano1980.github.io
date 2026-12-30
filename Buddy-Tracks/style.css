@@ -25,9 +25,9 @@ main button, .button, #goal-form button {
   display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .5rem 1.25rem; border: 0; border-radius: 12px;
   background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none;
 }
-.button.soft, #goal-form .soft { background: var(--soft); color: var(--primary); }
+.button.soft, #goal-form .soft, main .soft { background: var(--soft); color: var(--primary); }
 label { display: block; }
-input:not([type=checkbox]):not([type=radio]) {
+input:not([type=checkbox]):not([type=radio]), select {
   width: 100%; min-height: 48px; margin: .25rem 0 .75rem; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 12px;
   background: var(--surface); color: inherit; font: inherit;
 }
@@ -42,7 +42,11 @@ h2 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
 main header p { margin: .25rem 0; opacity: .85; }
 .card { margin-bottom: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .card > .note:last-child { margin: .75rem 0 0; }
-#open-map, #paste button { width: 100%; }
+h3 { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
+#open-map, #paste button, #start button { width: 100%; }
+#qr { display: block; width: 100%; max-width: 20rem; margin: .5rem auto; border-radius: 12px; background: #fff; fill: #000; shape-rendering: crispEdges; }
+.buttons { display: flex; gap: .5rem; }
+.buttons button { flex: 1; }
 details + details { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; line-height: 1.35; }
 summary::-webkit-details-marker { display: none; }
