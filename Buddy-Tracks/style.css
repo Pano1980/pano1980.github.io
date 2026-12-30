@@ -47,6 +47,14 @@ h3 { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
 #qr { display: block; width: 100%; max-width: 20rem; margin: .5rem auto; border-radius: 12px; background: #fff; fill: #000; shape-rendering: crispEdges; }
 .buttons { display: flex; gap: .5rem; }
 .buttons button { flex: 1; }
+#eyebrow a { color: inherit; }
+#tours { margin: 0; padding: 0; list-style: none; }
+#tours li { display: flex; align-items: center; margin: 0; }
+#tours li + li { border-top: 1px solid var(--line); }
+#tours a { flex: 1; min-width: 0; padding: .6rem 0; color: inherit; text-decoration: none; line-height: 1.35; }
+#tours strong, #tours small { display: block; }
+#tours small { color: var(--muted); font-size: .875rem; }
+#tours .small { min-height: 40px; padding: 0 .9rem; }
 details + details { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; line-height: 1.35; }
 summary::-webkit-details-marker { display: none; }

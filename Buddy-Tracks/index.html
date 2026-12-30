@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com; connect-src 'self' https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com wss:; base-uri 'none'; form-action 'none'">
 <title>Buddy-Tracks</title>
 <link rel="stylesheet" href="map.css?v=49146b65919e">
-<link rel="stylesheet" href="style.css?v=6c1405b7abed">
+<link rel="stylesheet" href="style.css?v=3309744ca6f8">
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true">
@@ -25,11 +25,16 @@
 <main id="page">
   <header>
     <h1><svg class="icon" aria-hidden="true"><use href="#i-peak"/></svg>Buddy-Tracks</h1>
-    <p id="eyebrow" hidden>Einladung zur Tour</p>
+    <p id="eyebrow" hidden><a href="#">Meine Touren</a> › Einladung</p>
     <h2 id="title">Gemeinsam unterwegs</h2>
     <p id="message"></p>
     <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
   </header>
+
+  <div class="card" id="tours-card" hidden>
+    <h3>Meine Touren</h3>
+    <ul id="tours"></ul>
+  </div>
 
   <div class="card" id="start-card" hidden>
     <h3>Neue Tour</h3>
@@ -83,7 +88,8 @@
       <button id="copy-link" class="soft" type="button">Link kopieren</button>
     </div>
     <p id="copied" role="status"></p>
-    <p class="note">Hebe den Link auch selbst auf, zum Beispiel als Lesezeichen. Ohne ihn kommst du nicht zu dieser Tour zurück.</p>
+    <p class="note" id="remembered">Dieser Browser merkt sich die Tour unter „Meine Touren“, bis etwa einen Tag nach dem geplanten Ende. Auf anderen Geräten brauchst du den Link.</p>
+    <p class="note" id="forgotten" hidden>Dieser Browser kann sich die Tour nicht merken. Hebe den Link selbst auf, ohne ihn kommst du nicht zu ihr zurück.</p>
   </details>
   </div>
 
@@ -123,6 +129,7 @@
   <details>
     <summary><span><strong>Datenschutz und Hinweise</strong><small>Ende-zu-Ende-verschlüsselt, ohne Konto</small></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
     <p>Namen, Positionen und Wege sind verschlüsselt. Lesen kann sie nur, wer den Einladungslink hat. Gib ihn deshalb nur an deine Gruppe weiter.</p>
+    <p>Damit du unter „Meine Touren“ zurückfindest, speichert dieser Browser die Einladungen mit ihren Schlüsseln, nur auf diesem Gerät. Entferne sie dort, wenn andere dein Gerät benutzen.</p>
     <p>Solange die Karte offen ist, orten die Handys der anderen genauer und brauchen mehr Akku.</p>
     <p>Die Hintergrundkarte kommt von OpenFreeMap, das Gelände von Amazon (AWS). Beide Server sehen deine IP-Adresse und den Ausschnitt, aber keine Namen oder Positionen.</p>
   </details>
@@ -188,6 +195,6 @@
     </form>
   </div>
 </div>
-<script type="module" src="main.js?v=5850be14222f"></script>
+<script type="module" src="main.js?v=4eae5749acc8"></script>
 </body>
 </html>
