@@ -1,0 +1,1 @@
+import{j as t}from"./chunk-WI4VFGKI.js";t();var e="buddy-tracks.apk",o="de.pano1980.buddytracks.debug",s="https://apps.apple.com/app/owntracks/id692424691",r="https://tiles.openfreemap.org/styles/liberty";export{e as a,o as b,s as c,r as d};

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com; connect-src 'self' https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com wss:; base-uri 'self'; form-action 'none'">
+<base href="../">
+<title>Buddy-Tracks Standort</title>
+<link rel="stylesheet" href="map.css?v=49146b65919e">
+<link rel="stylesheet" href="style.css?v=4d61df8ebb69">
+</head>
+<body>
+<div id="tour" class="live">
+  <div id="map"><p id="map-message"></p></div>
+  <div id="side"><header><div><strong id="name">Buddy-Tracks</strong><span id="state">Verbindung wird aufgebaut …</span></div></header></div>
+  <section id="panel">
+    <p id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, OpenMapTiles, OpenFreeMap, Gelände: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen u. a.</a></p>
+    <div id="live-text">
+      <p id="where" aria-live="polite"></p>
+      <p class="note">Der Standort kann alt und ungenau sein. Kein Rettungsmittel.</p>
+      <button id="center" class="small" type="button" hidden>Auf der Karte zeigen</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="live.js?v=fd30ff93f098"></script>
+</body>
+</html>
